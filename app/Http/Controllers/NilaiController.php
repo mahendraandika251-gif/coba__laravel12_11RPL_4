@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class NilaiController extends Controller
 {
@@ -11,6 +12,25 @@ class NilaiController extends Controller
      */
     public function index()
     {
+        
+    
+        $nilais = DB::table('nilai')
+        ->join('siswa', 'nilai.id_siswa', '=', 'siswa.id_siswa')
+        ->select(
+            'nilai.id_nilai',
+            'siswa.nama_siswa',
+            'siswa.kelas_siswa',
+            'nilai.nilai',
+            'nilai.mapel'
+        )
+        ->orderBy('siswa.nama_siswa', 'asc')            
+        ->get();
+
+
+
+
+        return view('nilai', compact('nilais'));
+        
      //mengembalikan tampilan nilai yang ada dalam folder view
          return view ('nilai');
     }

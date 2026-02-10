@@ -21,19 +21,20 @@
     </thead>
 
     <tbody>
-        <tr>
-            <th>1</th>
-            <th>mAQI</th>
-            <th>XI RPL 4</th>
-            <th>10</th>
-            <th>Bahasa indonesia</th>
-            <td>
-                <a href=""class="btn btn-warning">Update</a>
 
-                <a href=""name="hapus" class="btn btn-danger">Hapus</a>
-            </td>
+    
+        @php($i = 1)
+        @foreach ($nilais as $nilai)
+        <tr>
+            <td>{{ $i++ }}</td>
+            <td>{{ $nilai->nama_siswa }}</td>
+            <td>{{ $nilai->kelas_siswa }}</td>
+            <td>{{ $nilai->nilai }}</td>
+            <td>{{ $nilai->mapel }}</td>
+            <td></td>
         </tr>
 
+        @endforeach
         
     </tbody>
 
